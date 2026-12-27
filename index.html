@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>رَتِّل | RATTIL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="view-home" class="view">
+      <header class="top brand-top"><img src="rattil-logo.png" alt="شعار رَتِّل" class="brand-logo"><h1>رَتِّل | RATTIL</h1></header>
+      <div id="continue"></div>
+      <div id="wird"></div>
+      <div id="stats"></div>
+    </section>
+
+    <section id="view-list" class="view" hidden>
+      <header class="top">
+        <h1 data-i18n="المصحف">المصحف</h1>
+        <input id="q" type="search" placeholder="ابحث باسم السورة أو رقمها" data-i18n-ph="ابحث باسم السورة أو رقمها" aria-label="بحث" data-i18n-aria="بحث">
+        <div class="seg small" id="mode-seg">
+          <button data-mode="surah" class="on" data-i18n="السور">السور</button>
+          <button data-mode="ayah" data-i18n="الآيات">الآيات</button>
+        </div>
+      </header>
+      <ul id="surahs"></ul>
+      <ul id="results" hidden></ul>
+      <p id="list-msg" class="msg" hidden></p>
+      <p id="res-msg" class="msg" hidden></p>
+    </section>
+
+    <section id="view-prayer" class="view" hidden>
+      <header class="top"><h1 data-i18n="الصلاة">الصلاة</h1></header>
+      <div id="prayer"></div>
+    </section>
+
+    <section id="view-adhkar" class="view" hidden>
+      <header class="top">
+        <h1 data-i18n="الأذكار">الأذكار</h1>
+        <input id="az-q" type="search" placeholder="ابحث في الأذكار" data-i18n-ph="ابحث في الأذكار" aria-label="بحث في الأذكار" data-i18n-aria="بحث في الأذكار">
+      </header>
+      <div id="az-list"></div>
+    </section>
+
+    <section id="view-memo" class="view" hidden>
+      <header class="top"><h1 data-i18n="الحفظ">الحفظ</h1></header>
+      <div id="memo"></div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <header class="top"><h1 data-i18n="الإعدادات">الإعدادات</h1></header>
+      <div class="group">
+        <h2 data-i18n="المظهر">المظهر</h2>
+        <div class="seg" id="theme-seg">
+          <button data-theme="auto" data-i18n="تلقائي">تلقائي</button>
+          <button data-theme="light" data-i18n="فاتح">فاتح</button>
+          <button data-theme="dark" data-i18n="ليلي">ليلي</button>
+        </div>
+      </div>
+      <div class="group">
+        <h2 data-i18n="حجم الخط">حجم الخط</h2>
+        <input id="size" type="range" min="24" max="52" step="2" aria-label="حجم خط القرآن" data-i18n-aria="حجم خط القرآن">
+        <p class="sample qfont" data-i18n="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      </div>
+      <div class="group">
+        <h2 data-i18n="القارئ">القارئ</h2>
+        <select id="reciter" aria-label="القارئ" data-i18n-aria="القارئ"></select>
+        <p class="note" style="margin-top:8px" data-i18n="الاستماع اختياري: اضغط على أي آية ثم &quot;استماع&quot;. أحمد النفيس وأحمد كاسب يتلون السورة كاملة (بدون تظليل الآيات)، وباقي القرّاء آية بآية مع التظليل. يحتاج اتصالاً بالإنترنت.">الاستماع اختياري: اضغط على أي آية ثم "استماع". أحمد النفيس وأحمد كاسب يتلون السورة كاملة (بدون تظليل الآيات)، وباقي القرّاء آية بآية مع التظليل. يحتاج اتصالاً بالإنترنت.</p>
+      </div>
+      <div class="group">
+        <h2 data-i18n="تنبيهات الأذان">تنبيهات الأذان</h2>
+        <label class="chk"><input type="checkbox" id="ad-on"> <span data-i18n="تنبيه عند دخول وقت الصلاة">تنبيه عند دخول وقت الصلاة</span></label>
+        <div id="ad-list" hidden></div>
+        <p class="note" id="ad-note" data-i18n="قد لا يصل التنبيه إذا أُغلق المتصفح أو التطبيق، أو إذا كان الجهاز بوضع توفير الطاقة.">قد لا يصل التنبيه إذا أُغلق المتصفح أو التطبيق، أو إذا كان الجهاز بوضع توفير الطاقة.</p>
+      </div>
+      <div class="group">
+        <h2 data-i18n="العمل بدون إنترنت">العمل بدون إنترنت</h2>
+        <p class="note" data-i18n="حمّل المصحف والتفسير والصفحات مرة واحدة، وبعدها يعمل التطبيق بدون إنترنت.">حمّل المصحف والتفسير والصفحات مرة واحدة، وبعدها يعمل التطبيق بدون إنترنت.</p>
+        <div class="bar" id="dl-bar" hidden style="margin-top:12px"><i></i></div>
+        <button class="btn" id="dl-btn" style="margin-top:10px" data-i18n="تحميل للعمل بدون إنترنت">تحميل للعمل بدون إنترنت</button>
+        <p class="note" id="dl-note" style="margin-top:8px"></p>
+      </div>
+      <div class="group">
+        <h2 data-i18n="اللغة">اللغة</h2>
+        <div class="seg" id="lang-seg">
+          <button data-lang="auto" data-i18n="تلقائي">تلقائي</button>
+          <button data-lang="ar">العربية</button>
+          <button data-lang="en">English</button>
+        </div>
+      </div>
+      <div class="group">
+        <h2 data-i18n="المصدر">المصدر</h2>
+        <p class="note" data-i18n="نص المصحف بالرسم العثماني من واجهة alquran.cloud (برواية حفص عن عاصم). لا يُعدَّل على النص.">نص المصحف بالرسم العثماني من واجهة alquran.cloud (برواية حفص عن عاصم). لا يُعدَّل على النص.</p>
+      </div>
+      <div class="group">
+        <h2 data-i18n="حول التطبيق">حول التطبيق</h2>
+        <div class="row">
+          <button class="btn ghost" id="about-btn" data-i18n="المصمم: أحمد النقروز">المصمم: أحمد النقروز</button>
+          <a class="btn ghost" href="terms.html" data-i18n="شروط الاستخدام">شروط الاستخدام</a>
+          <a class="btn ghost" href="privacy.html" data-i18n="سياسة الخصوصية">سياسة الخصوصية</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="reader" hidden>
+    <header class="rtop">
+      <button id="back" aria-label="رجوع" data-i18n-aria="رجوع">&#8250;</button>
+      <div id="rtitle"></div>
+    </header>
+    <article id="text"></article>
+  </section>
+
+  <nav id="tabs">
+    <button data-view="home" class="on" data-i18n="الرئيسية">الرئيسية</button>
+    <button data-view="list" data-i18n="المصحف">المصحف</button>
+    <button data-view="prayer" data-i18n="الصلاة">الصلاة</button>
+    <button data-view="adhkar" data-i18n="الأذكار">الأذكار</button>
+    <button data-view="memo" data-i18n="الحفظ">الحفظ</button>
+    <button data-view="settings" data-i18n="الإعدادات">الإعدادات</button>
+  </nav>
+
+  <div id="sheet" hidden>
+    <div class="sheet-box">
+      <h2 data-i18n="خطة الختمة">خطة الختمة</h2>
+      <p class="note" data-i18n="في كم يوم تريد أن تختم؟">في كم يوم تريد أن تختم؟</p>
+      <div class="chips" id="chips">
+        <button data-d="15" data-i18n="١٥ يوماً">١٥ يوماً</button><button data-d="30" data-i18n="٣٠ يوماً">٣٠ يوماً</button>
+        <button data-d="60" data-i18n="٦٠ يوماً">٦٠ يوماً</button><button data-d="90" data-i18n="٩٠ يوماً">٩٠ يوماً</button>
+      </div>
+      <label><span data-i18n="أو اكتب عدد الأيام">أو اكتب عدد الأيام</span> <input id="days" type="number" min="1" max="365" inputmode="numeric"></label>
+      <label><span data-i18n="وصلت إلى صفحة (اختياري)">وصلت إلى صفحة (اختياري)</span> <input id="from" type="number" min="0" max="603" inputmode="numeric"></label>
+      <p id="plan-preview" class="note"></p>
+      <div class="row"><button class="btn" id="plan-ok" data-i18n="ابدأ">ابدأ</button><button class="btn ghost" id="plan-cancel" data-i18n="إلغاء">إلغاء</button></div>
+    </div>
+  </div>
+
+  <div id="msheet" hidden>
+    <div class="sheet-box">
+      <h2 data-i18n="إضافة آيات للحفظ">إضافة آيات للحفظ</h2>
+      <label><span data-i18n="السورة">السورة</span> <select id="m-surah"></select></label>
+      <div class="two">
+        <label><span data-i18n="من آية">من آية</span> <input id="m-from" type="number" min="1" inputmode="numeric"></label>
+        <label><span data-i18n="إلى آية">إلى آية</span> <input id="m-to" type="number" min="1" inputmode="numeric"></label>
+      </div>
+      <div class="row" style="margin-top:16px"><button class="btn" id="m-ok" data-i18n="إضافة">إضافة</button><button class="btn ghost" id="m-cancel" data-i18n="إلغاء">إلغاء</button></div>
+    </div>
+  </div>
+
+  <section id="review" hidden>
+    <header class="rtop">
+      <button id="r-close" aria-label="إغلاق" data-i18n-aria="إغلاق">×</button>
+      <div id="r-count"></div>
+    </header>
+    <div id="r-body"></div>
+  </section>
+
+  <section id="az" hidden>
+    <header class="rtop">
+      <button id="az-close" aria-label="إغلاق" data-i18n-aria="إغلاق">×</button>
+      <div id="az-title"></div>
+    </header>
+    <div id="az-body"></div>
+  </section>
+
+  <div id="abar" hidden>
+    <span id="a-ref"></span>
+    <select id="a-reciter" aria-label="القارئ" data-i18n-aria="القارئ"></select>
+    <button class="btn ghost" id="a-play" data-i18n="استماع">استماع</button>
+    <button class="btn" id="a-tafsir" data-i18n="التفسير">التفسير</button>
+    <button class="btn ghost" id="a-save" data-i18n="حفظ المكان">حفظ المكان</button>
+  </div>
+
+  <div id="tsheet" hidden>
+    <div class="sheet-box">
+      <div class="t-head">
+        <button class="t-nav" id="t-prev" data-i18n="السابقة">السابقة</button>
+        <h2 id="t-ref"></h2>
+        <button class="t-nav" id="t-next" data-i18n="التالية">التالية</button>
+      </div>
+      <p id="t-ayah" class="qfont"></p>
+      <select id="t-src" aria-label="التفسير" data-i18n-aria="التفسير" hidden></select>
+      <p id="t-text"></p>
+      <div id="t-refs"></div>
+      <p class="note" id="t-note"></p>
+      <div class="row" style="margin-top:16px"><button class="btn" id="t-close" data-i18n="إغلاق">إغلاق</button></div>
+    </div>
+  </div>
+
+  <div id="asheet" hidden>
+    <div class="sheet-box">
+      <h2 data-i18n="المصمم والمطوّر">المصمم والمطوّر</h2>
+      <p class="wt" data-i18n="أحمد النقروز">أحمد النقروز</p>
+      <p class="note" data-i18n="تواصل معنا">تواصل معنا</p>
+      <p><a id="a-mail" href="mailto:ahmadalnqroz123@gmail.com" dir="ltr">ahmadalnqroz123@gmail.com</a></p>
+      <p class="note"><span data-i18n="الإصدار">الإصدار</span> 1.0</p>
+      <div class="row" style="margin-top:16px"><button class="btn" id="as-close" data-i18n="إغلاق">إغلاق</button></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+  <script src="adhkar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
