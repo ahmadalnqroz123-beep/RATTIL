@@ -14,7 +14,7 @@ let current = 0;                  // surah open in the reader
 let curView = 'home';
 
 /* ---------- language (Arabic / English) ---------- */
-const EN = {"تنبيهات الأذان": "Adhan notifications", "تنبيه عند دخول وقت الصلاة": "Notify me when prayer time starts", "حان الآن وقت صلاة {p}": "It's time for {p} prayer", "{l} · {t}": "{l} · {t}", "التنبيهات غير مدعومة في هذا المتصفح.": "Notifications are not supported in this browser.", "اختر موقعك من تبويب الصلاة أولاً.": "Choose your location in the Prayer tab first.", "لم يُسمح بالتنبيهات. فعّلها من إعدادات المتصفح.": "Notifications were not allowed. Enable them in your browser settings.", "قد لا يصل التنبيه إذا أُغلق المتصفح أو التطبيق، أو إذا كان الجهاز بوضع توفير الطاقة.": "The alert may not arrive if the browser or app is closed, or if the device is in battery saver mode.", "تنبيه الأذان: مفعّل": "Adhan alert: on", "تفعيل تنبيه الأذان": "Turn on adhan alert","تسميع بالصوت": "Recite by voice", "تسميع": "Recite", "ابدأ التسميع": "Start reciting", "إيقاف التسميع": "Stop", "إظهار الآيات": "Show verses", "إخفاء الآيات": "Hide verses", "إعادة": "Retry", "جارٍ الاستماع…": "Listening…", "المتصفح لا يدعم التعرّف على الصوت. جرّب Chrome أو Edge.": "This browser doesn't support speech recognition. Try Chrome or Edge.", "لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح (ويعمل التسميع عبر رابط https).": "Microphone access was not allowed. Allow it in your browser settings (reciting works over an https link).", "لا يوجد ميكروفون متاح.": "No microphone available.", "يحتاج التسميع اتصالاً بالإنترنت.": "Reciting needs an internet connection.", "تعذّر التسميع. حاول مرة أخرى.": "Recitation check failed. Please try again.", "تعذّر تشغيل الميكروفون.": "Couldn't start the microphone.", "كلمات صحيحة: {ok} من {t}": "Correct words: {ok} of {t}", "ما شاء الله! بدون أخطاء": "Masha Allah! No mistakes", "قلتَ «{h}» والصواب «{c}»": "You said \"{h}\", the correct word is \"{c}\"", "كلمة متخطاة: «{c}»": "Skipped word: \"{c}\"", "التسميع تقريبي: لا يكشف أخطاء التشكيل والتجويد ولا يغني عن معلّم. يُعالَج الصوت عبر خدمة التعرّف على الكلام في متصفحك (قد يُرسل إلى جوجل).": "Recitation checking is approximate: it does not detect vowel or tajweed mistakes and is no substitute for a teacher. The audio is processed by your browser's speech recognition service (it may be sent to Google).", "آخر تسميع: {p}٪": "Last recitation: {p}%",
+const EN = {"الاستماع اختياري: اضغط على أي آية ثم \"استماع\". القرّاء في مجموعة «تلاوة متصلة» يتلون السورة كاملة بدون انقطاع ودون تظليل الآيات، والباقون آية بآية مع التظليل. يحتاج اتصالاً بالإنترنت.": "Listening is optional: tap any verse, then \"Listen\". Reciters in the \"Continuous recitation\" group play the whole surah without breaks (no verse highlighting); the others play verse by verse with highlighting. Needs an internet connection.", "تلاوة متصلة (السورة كاملة)": "Continuous recitation (whole surah)","تنبيهات الأذان": "Adhan notifications", "تنبيه عند دخول وقت الصلاة": "Notify me when prayer time starts", "حان الآن وقت صلاة {p}": "It's time for {p} prayer", "{l} · {t}": "{l} · {t}", "التنبيهات غير مدعومة في هذا المتصفح.": "Notifications are not supported in this browser.", "اختر موقعك من تبويب الصلاة أولاً.": "Choose your location in the Prayer tab first.", "لم يُسمح بالتنبيهات. فعّلها من إعدادات المتصفح.": "Notifications were not allowed. Enable them in your browser settings.", "قد لا يصل التنبيه إذا أُغلق المتصفح أو التطبيق، أو إذا كان الجهاز بوضع توفير الطاقة.": "The alert may not arrive if the browser or app is closed, or if the device is in battery saver mode.", "تنبيه الأذان: مفعّل": "Adhan alert: on", "تفعيل تنبيه الأذان": "Turn on adhan alert","تسميع بالصوت": "Recite by voice", "تسميع": "Recite", "ابدأ التسميع": "Start reciting", "إيقاف التسميع": "Stop", "إظهار الآيات": "Show verses", "إخفاء الآيات": "Hide verses", "إعادة": "Retry", "جارٍ الاستماع…": "Listening…", "المتصفح لا يدعم التعرّف على الصوت. جرّب Chrome أو Edge.": "This browser doesn't support speech recognition. Try Chrome or Edge.", "لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح (ويعمل التسميع عبر رابط https).": "Microphone access was not allowed. Allow it in your browser settings (reciting works over an https link).", "لا يوجد ميكروفون متاح.": "No microphone available.", "يحتاج التسميع اتصالاً بالإنترنت.": "Reciting needs an internet connection.", "تعذّر التسميع. حاول مرة أخرى.": "Recitation check failed. Please try again.", "تعذّر تشغيل الميكروفون.": "Couldn't start the microphone.", "كلمات صحيحة: {ok} من {t}": "Correct words: {ok} of {t}", "ما شاء الله! بدون أخطاء": "Masha Allah! No mistakes", "قلتَ «{h}» والصواب «{c}»": "You said \"{h}\", the correct word is \"{c}\"", "كلمة متخطاة: «{c}»": "Skipped word: \"{c}\"", "التسميع تقريبي: لا يكشف أخطاء التشكيل والتجويد ولا يغني عن معلّم. يُعالَج الصوت عبر خدمة التعرّف على الكلام في متصفحك (قد يُرسل إلى جوجل).": "Recitation checking is approximate: it does not detect vowel or tajweed mistakes and is no substitute for a teacher. The audio is processed by your browser's speech recognition service (it may be sent to Google).", "آخر تسميع: {p}٪": "Last recitation: {p}%",
 "القرآن الكريم": "The Holy Quran",
 "المصحف": "Mushaf",
 "السور": "Surahs",
@@ -1180,11 +1180,31 @@ const audio = new Audio();
 let aq = null;
 const urlCache = {};
 const pad3 = (n) => String(n).padStart(3, '0');
-const SURAH_VOICES = [   // these reciters have one recording per surah, not verse-by-verse files
+const isUrl = (id) => (n) => `https://api.islamic.app/v1/audio/surah/${id}/${n}`;   // full-surah recording (redirects to the CDN)
+const BASE_VOICES = [    // continuous reciters: one recording for the whole surah. More are added from the service's catalogue
   { id: 'mq:nufais', name: 'أحمد النفيس', en: 'Ahmad Alnufais', url: (n) => `https://server16.mp3quran.net/nufais/Rewayat-Hafs-A-n-Assem/${pad3(n)}.mp3` },
   { id: 'ia:kasib', name: 'أحمد كاسب', en: 'Ahmed Kasib', url: (n) => `https://archive.org/download/Ahmad-Kaseb/${pad3(n)}.mp3` },
+  { id: 's:ar.alafasy', name: 'مشاري راشد العفاسي', en: 'Mishary Alafasy', url: isUrl('ar.alafasy') },
+  { id: 's:ar.saadalghamdi', name: 'سعد الغامدي', en: 'Saad Al Ghamdi', url: isUrl('ar.saadalghamdi') },
 ];
+let SURAH_VOICES = BASE_VOICES.slice();
+function setSurahVoices(extra) {
+  const have = new Set(BASE_VOICES.map((v) => v.id));
+  SURAH_VOICES = BASE_VOICES.concat(extra.filter((r) => !have.has('s:' + r.identifier))
+    .sort((a, b) => (a.englishName || a.identifier).localeCompare(b.englishName || b.identifier))
+    .map((r) => ({ id: 's:' + r.identifier, name: r.name || r.englishName || r.identifier, en: r.englishName || r.name, url: isUrl(r.identifier) })));
+}
+setSurahVoices(store.get('svoices', []));
 const surahVoice = (id) => SURAH_VOICES.find((v) => v.id === id);
+let pre = null;          // the next verse is downloaded in advance so verse-by-verse playback has no gaps
+async function preloadNext(cur) {
+  const nx = cur.list[cur.i + 1]; if (!nx) return;
+  try {
+    const urls = await ayahUrls(nx.s, cur.voice);
+    if (aq !== cur) return;
+    pre = new Audio(); pre.preload = 'auto'; pre.src = urls[nx.n - 1];
+  } catch {}
+}
 async function ayahUrls(s, voice) {
   const k = voice + ':' + s;
   if (!urlCache[k]) urlCache[k] = (await getJSON(`${API}/surah/${s}/${voice}`)).data.ayahs.map((a) => a.audio);
@@ -1210,6 +1230,7 @@ async function playCurrent() {
     await audio.play();
   } catch { if (aq === cur) { toast(tr('تعذّر تشغيل الصوت. تأكد من الاتصال بالإنترنت.')); stopAudio(); } return; }
   if (aq !== cur) return;
+  preloadNext(cur);
   const el = findAyah(it.s, it.n);
   document.querySelectorAll('.ayah.playing').forEach((x) => x.classList.remove('playing'));
   if (el) { el.classList.add('playing'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); showBar(el); }
@@ -1257,7 +1278,7 @@ function fillReciters(list) {
   if (!SURAH_VOICES.concat(list).some((x) => x.id === settings.voice)) settings.voice = SURAH_VOICES[0].id;
   ['#reciter', '#a-reciter'].forEach((q) => {
     const box = $(q); box.textContent = '';
-    const g1 = document.createElement('optgroup'); g1.label = tr('تلاوة السورة كاملة');
+    const g1 = document.createElement('optgroup'); g1.label = tr('تلاوة متصلة (السورة كاملة)');
     SURAH_VOICES.forEach((x) => g1.append(new Option(vname(x), x.id)));
     const g2 = document.createElement('optgroup'); g2.label = tr('آية بآية (مع تظليل الآية)');
     list.forEach((x) => g2.append(new Option(vname(x), x.id)));
@@ -1271,6 +1292,12 @@ async function loadReciters() {
     const r = await getJSON(`${API}/edition?format=audio&language=ar&type=versebyverse`);
     const list = r.data.map((e) => ({ id: e.identifier, name: e.name, en: e.englishName }));
     if (list.length >= 2) { store.set('reciters', list); fillReciters(list); }
+  } catch {}
+  try {                                                    // every Arabic reciter that has full-surah recordings
+    const r = await getJSON('https://api.islamic.app/v1/audio/reciters');
+    const extra = r.data.filter((x) => x.language === 'ar' && x.type !== 'translation' && Array.isArray(x.audioLevels) && x.audioLevels.includes('surah'))
+      .map(({ identifier, name, englishName }) => ({ identifier, name, englishName }));
+    if (extra.length) { store.set('svoices', extra); setSurahVoices(extra); fillReciters(store.get('reciters', null) || RECITERS); }
   } catch {}
 }
 function onReciter(e) {
