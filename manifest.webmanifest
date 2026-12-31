@@ -1,14 +1,14 @@
 {
-  "name": "رَتِّل | RATTIL",
-  "short_name": "رَتِّل",
+  "name": "القرآن الكريم",
+  "short_name": "القرآن",
   "lang": "ar",
   "dir": "rtl",
-  "description": "رفيقك في تلاوة القرآن وحفظه وتدبّره.",
+  "description": "مصحف وورد يومي وحفظ وتفسير ومواقيت صلاة وأذكار",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071a38",
-  "theme_color": "#071a38",
+  "background_color": "#14213d",
+  "theme_color": "#14213d",
   "icons": [
     {
       "src": "icon-192.png",
