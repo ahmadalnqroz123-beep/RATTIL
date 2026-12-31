@@ -1,7 +1,7 @@
 // Service worker: lets the app open and work without internet.
-const SHELL = 'quran-shell-v4';   // the app files
+const SHELL = 'quran-shell-v8';   // the app files
 const DATA = 'quran-data-v1';     // Quran text, tafsir and fonts (kept across updates)
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'adhkar.js', 'terms.html', 'privacy.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'adhkar.js', 'quran-search.json', 'terms.html', 'privacy.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
