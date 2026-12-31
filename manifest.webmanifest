@@ -1,14 +1,14 @@
 {
-  "name": "القرآن الكريم",
-  "short_name": "القرآن",
+  "name": "رَتِّل | RATTIL",
+  "short_name": "رَتِّل | RATTIL",
   "lang": "ar",
   "dir": "rtl",
   "description": "مصحف وورد يومي وحفظ وتفسير ومواقيت صلاة وأذكار",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#14213d",
-  "theme_color": "#14213d",
+  "background_color": "#FFFAF0",
+  "theme_color": "#FFFAF0",
   "icons": [
     {
       "src": "icon-192.png",
