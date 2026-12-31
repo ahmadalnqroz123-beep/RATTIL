@@ -1,13 +1,13 @@
- :root {
-  --bg: #f1f3f5;
-  --surface: #ffffff;
+:root {
+  --bg: #FFFAF0;
+  --surface: #FFFDF8;
   --ink: #14213d;
   --muted: #5b6678;
   --accent: #2a4a9b;
   --accent-ink: #ffffff;
   --gold: #a8812c;
-  --line: #d9dee6;
-  --hl: #e6ecfa;
+  --line: #EADFCB;
+  --hl: #F5EBD5;
   --qsize: 34px;
   --tab-h: 60px;
 }
@@ -1438,4 +1438,75 @@ label.chk input {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg)
+}
+
+#az-body {
+  touch-action: pan-y;
+  cursor: pointer;
+  min-height: calc(100% - 70px);
+  user-select: none;
+  -webkit-user-select: none
+}
+
+.az-name {
+  text-align: center;
+  margin: 0 0 10px;
+  font-size: 20px
+}
+
+#ayah-menu {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+  padding: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .22)
+}
+
+#ayah-menu small {
+  text-align: center;
+  color: var(--muted)
+}
+
+#reader #abar {
+  position: static;
+  flex: none;
+  bottom: auto;
+  padding-top: 8px;
+  padding-bottom: 8px
+}
+
+#reader #abar[hidden] {
+  display: none
+}
+
+#reader.folded #abar,
+#reader.folded #pgbar {
+  display: none
+}
+
+#reader.folded {
+  padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+#reader .rtop #rtitle {
+  flex: 1;
+  min-width: 0
+}
+
+#panel-btn {
+  flex: none;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  white-space: nowrap
 }
